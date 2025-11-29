@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: blob-app
-          image: hemanthrasabhathula/best-lines-of-books-backend:latest
+          image: hemanthrasabhathula/best-lines-of-books-backend:af4f21f10b68361912f3cef54ec84e85ef92ee6a
           ports:
             - containerPort: 3000
 
