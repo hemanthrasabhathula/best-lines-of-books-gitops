@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: blob-server
+  namespace: best-lines-of-books-full-stack
+spec:
+  type: LoadBalancer
+  selector:
+    app: blob-app
+  ports:
+    - port: 80
+      targetPort: 3000

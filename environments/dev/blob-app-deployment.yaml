@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: blob-app
+  namespace: best-lines-of-books-full-stack
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: blob-app
+  template:
+    metadata:
+      labels:
+        app: blob-app
+    spec:
+      containers:
+        - name: blob-app
+          image: hemanthrasabhathula/best-lines-of-books-backend:latest
+          ports:
+            - containerPort: 3000
+
+          env:
+            - name: MONGO_URL
+              valueFrom:
+                secretKeyRef:
+                  name: blob-env
+                  key: MONGO_URL
+
+            - name: PORT
+              valueFrom:
+                secretKeyRef:
+                  name: blob-env
+                  key: PORT
+
+            - name: GROQ_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: blob-env
+                  key: GROQ_API_KEY
