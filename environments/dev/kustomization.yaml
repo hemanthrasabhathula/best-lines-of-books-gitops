@@ -1,4 +1,5 @@
 resources:
   - blob-app-deployment.yaml
   - blob-server-service.yaml
+  - blob-api-ingress.yaml
   - secrets/blob-env-SealedSecret.yaml
