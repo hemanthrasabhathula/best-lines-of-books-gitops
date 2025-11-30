@@ -4,8 +4,10 @@ metadata:
   name: blob-api-ingress
   namespace: best-lines-of-books-full-stack
   annotations:
-    traefik.ingress.kubernetes.io/router.entrypoints: web
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure,web
 spec:
+  tls:
+    - secretName: blob-api-tls
   rules:
     - http:
         paths:
